@@ -2,7 +2,7 @@ import Product from "../models/productModel.js";
 export const createProduct= async (req,res)=>{
     const productData=new Product(req.body);
     if(!productData){
-        res.status(404).json({mes:"data not found"});
+        res.status(404).json({msg:"data not found"});
     }
     await productData.save();
     res.status(200).json({msg:"product got created"})
