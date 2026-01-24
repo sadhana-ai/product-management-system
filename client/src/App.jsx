@@ -1,16 +1,22 @@
-import { useState } from 'react'
-import './App.css'
-import { Sample1 } from './components/Sample1.jsx'
-import { CafeMenu } from './components/CafeMenu.jsx'
-function App() {
-  const [count, setCount] = useState(0)
+import "./App.css";
+import { Toaster } from "react-hot-toast";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
+import Create from './components/add.jsx';
+
+
+function App() {
   return (
     <>
-      <Sample1/>
-      <CafeMenu/>
+      <Toaster />
+      <Router>
+        <Routes>
+          <Route path="/" element={<Create />} />
+
+        </Routes>
+      </Router>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
